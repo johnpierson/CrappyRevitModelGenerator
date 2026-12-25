@@ -256,7 +256,7 @@ namespace CrappyRevitModelGenerator.Core
             sb.AppendLine($"Document:          {DocumentTitle}");
             sb.AppendLine($"Started (UTC):     {StartedUtc.ToString("u", inv)}");
             if (FinishedUtc.HasValue)
-                sb.AppendLine($"Finished (UTC):    {FinishedUtc.Value.ToString("u", inv)}  ({(FinishedUtc.Value - StartedUtc).TotalSeconds:0.0} s)");
+                sb.AppendLine($"Finished (UTC):    {FinishedUtc.Value.ToString("u", inv)}  ({(FinishedUtc.Value - StartedUtc).TotalSeconds.ToString("0.0", inv)} s)");
             if (DryRun) sb.AppendLine("Mode:              DRY RUN - nothing was created");
             if (Aborted) sb.AppendLine($"ABORTED:           {AbortReason}");
             sb.AppendLine();
@@ -265,7 +265,7 @@ namespace CrappyRevitModelGenerator.Core
             {
                 sb.AppendLine("Settings");
                 sb.AppendLine("--------");
-                sb.AppendLine($"Severity {Settings.Severity}, content scale {Settings.ContentScale:0.##}x, {Settings.LevelCount} level(s), footprint {Settings.FootprintWidthMm:0} x {Settings.FootprintDepthMm:0} mm, level height {Settings.LevelHeightMm:0} mm, max elements {Settings.MaxElements}");
+                sb.AppendLine($"Severity {Settings.Severity}, content scale {Settings.ContentScale.ToString("0.##", inv)}x, {Settings.LevelCount} level(s), footprint {Settings.FootprintWidthMm:0} x {Settings.FootprintDepthMm:0} mm, level height {Settings.LevelHeightMm:0} mm, max elements {Settings.MaxElements}");
                 sb.AppendLine("Scenarios: " + string.Join(", ", Settings.ResolveScenarioIds()));
                 sb.AppendLine();
             }
