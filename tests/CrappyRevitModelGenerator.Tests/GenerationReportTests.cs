@@ -261,7 +261,7 @@ namespace CrappyRevitModelGenerator.Tests
             Assert.Contains("Run id:            20260818-141503-42-9f3a", text);
             Assert.Contains("Seed:              42", text);
             Assert.Contains("1.2.3", text);
-            Assert.Contains("2026", text);
+            Assert.Contains("Revit version:     2026", text);
             Assert.Contains("Project1", text);
             Assert.Contains("2026-08-18 14:15:03Z", text);
             Assert.Contains("(4.0 s)", text);
@@ -286,7 +286,8 @@ namespace CrappyRevitModelGenerator.Tests
             Assert.Contains("Fallbacks", text);
             Assert.Contains("No title block", text);
             Assert.Contains("Information", text);
-            Assert.Contains("Cleanup", text);
+            // The "Cleanup" notes section header, not the always-present "Cleanup scope" one.
+            Assert.Contains("Cleanup" + Environment.NewLine + "-------" + Environment.NewLine, text);
             Assert.Contains("[-] cleanup note", text);
 
             Assert.Contains("Expected warnings (dismissed)", text);
