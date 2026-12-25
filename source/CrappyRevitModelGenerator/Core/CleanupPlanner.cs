@@ -88,7 +88,6 @@ namespace CrappyRevitModelGenerator.Core
 
             var untagged = new HashSet<long>(run.UntaggedElementIds ?? Enumerable.Empty<long>());
             var candidates = (run.ElementIds ?? Enumerable.Empty<long>()).Concat(untagged).Distinct().ToList();
-            var candidateSet = new HashSet<long>(candidates);
 
             var confirmed = new List<long>();
             foreach (var id in candidates)
@@ -112,7 +111,7 @@ namespace CrappyRevitModelGenerator.Core
             foreach (var id in confirmed)
             {
                 var foreign = (dependentIds(id) ?? Enumerable.Empty<long>())
-                    .Where(d => d != id && !confirmedSet.Contains(d) && !candidateSet.Contains(d) && exists(d))
+                    .Where(d => d != id && !confirmedSet.Contains(d) && exists(d))
                     .Distinct()
                     .ToList();
 
