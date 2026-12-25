@@ -181,8 +181,10 @@ namespace CrappyRevitModelGenerator.Tests
             Assert.False(a.Intersects(b, ignoreTouchingEnds: true));
             Assert.False(b.Intersects(a, ignoreTouchingEnds: true));
 
-            // Ends that nearly touch (within tolerance) are treated as touching.
-            var c = new Segment2D(10.005, 0, 10.005, 10);
+            // Ends that nearly touch (within tolerance) are treated as touching. c starts 0.005 mm short
+            // of a's end and lies on a, so without the tolerance it would be a T-junction (intersecting).
+            var c = new Segment2D(9.995, 0, 9.995, 10);
+            Assert.True(a.Intersects(c, ignoreTouchingEnds: true, toleranceMm: 0.001));
             Assert.False(a.Intersects(c, ignoreTouchingEnds: true, toleranceMm: 0.01));
         }
 
