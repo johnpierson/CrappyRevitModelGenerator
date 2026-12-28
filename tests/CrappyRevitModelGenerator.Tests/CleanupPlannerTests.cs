@@ -115,15 +115,18 @@ namespace CrappyRevitModelGenerator.Tests
         }
 
         [Fact]
-        public void KeptCandidateDependentsDoNotBlockDeletionOfTheirHost()
+        public void CandidateThatLostItsIdentityProtectsItsHost()
         {
-            // 20 is a candidate that loses its identity (kept); it still does not count as foreign for 10,
-            // because it is in the candidate set.
+            // 20 is recorded but no longer carries the run's identity, so rule 2 keeps it: it may be
+            // user content now. Deleting 10 would cascade-delete 20 in Revit, so 10 must be kept too.
             var record = Record(new long[] { 10, 20 });
             var plan = CleanupPlanner.Plan(record, _ => true, id => id != 20, id => id == 10 ? new long[] { 20 } : Array.Empty<long>());
 
-            Assert.Equal(new long[] { 10 }, plan.ToDelete);
-            Assert.Single(plan.Kept, k => k.ElementId == 20);
+            Assert.Empty(plan.ToDelete);
+            Assert.Single(plan.Kept, k => k.ElementId == 20 && k.Reason.Contains("identity"));
+            var host = Assert.Single(plan.Kept, k => k.ElementId == 10);
+            Assert.Contains("1 element(s) not created by this run", host.Reason);
+            Assert.Contains("20", host.Reason);
         }
 
         [Fact]
