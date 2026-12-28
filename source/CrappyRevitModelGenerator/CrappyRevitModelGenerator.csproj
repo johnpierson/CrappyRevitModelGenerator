@@ -5,6 +5,11 @@
         <LangVersion>latest</LangVersion>
         <PlatformTarget>x64</PlatformTarget>
         <ImplicitUsings>true</ImplicitUsings>
+        <!-- Nice3point.Revit.Build.Tasks rewrites GlobalUsings.g.cs after the SDK has already
+             written it without Autodesk.Revit.DB, so the file changed on every build and the
+             compiler re-ran even when nothing had changed. Its target is switched off here and
+             the one using it would have added (only RevitAPI is referenced) is declared below. -->
+        <DisableImplicitRevitUsings>true</DisableImplicitRevitUsings>
         <Nullable>disable</Nullable>
         <RootNamespace>CrappyRevitModelGenerator</RootNamespace>
         <AssemblyName>CrappyRevitModelGenerator</AssemblyName>
@@ -82,6 +87,10 @@
 
     <ItemGroup>
         <EmbeddedResource Include="Resources\*.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="Autodesk.Revit.DB" />
     </ItemGroup>
 
 </Project>
