@@ -104,8 +104,14 @@ namespace CrappyRevitModelGenerator.Revit
             if (_stageScenarioId == null) throw new InvalidOperationException("Register was called outside a scenario stage.");
 
             var id = element.Id.Value;
-            var existing = _staged.FirstOrDefault(r => r.ElementId == id) ?? _committed.FirstOrDefault(r => r.ElementId == id);
-            if (existing != null) return existing;
+            // _knownIds holds exactly the ids in _staged and _committed, so the linear scans
+            // only run for a real re-registration. Without this gate every call scanned both
+            // lists, which made a run quadratic in its element count.
+            if (_knownIds.Contains(id))
+            {
+                var existing = _staged.FirstOrDefault(r => r.ElementId == id) ?? _committed.FirstOrDefault(r => r.ElementId == id);
+                if (existing != null) return existing;
+            }
 
             var record = new GeneratedElementRecord
             {
