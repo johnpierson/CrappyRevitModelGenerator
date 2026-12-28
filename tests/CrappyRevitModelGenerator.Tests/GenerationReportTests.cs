@@ -299,6 +299,28 @@ namespace CrappyRevitModelGenerator.Tests
         }
 
         [Fact]
+        public void ToTextNumbersDoNotDependOnTheMachineCulture()
+        {
+            // The text report is written to disk next to the JSON (batch and automation runs), so the
+            // same run must read the same on a German or French machine as on an English one.
+            var report = SampleReport();
+            report.Settings.ContentScale = 1.5;
+            var previous = System.Globalization.CultureInfo.CurrentCulture;
+            try
+            {
+                System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+                var text = report.ToText();
+
+                Assert.Contains("(4.0 s)", text);
+                Assert.Contains("content scale 1.5x", text);
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = previous;
+            }
+        }
+
+        [Fact]
         public void ToTextFlagsDryRunAndAbort()
         {
             var report = new GenerationReport { DryRun = true, Aborted = true, AbortReason = "baseline failed" };
